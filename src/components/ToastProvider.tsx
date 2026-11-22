@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { CircleAlert } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 
@@ -46,10 +47,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="pointer-events-auto rounded-full border border-border-soft bg-ink px-5 py-3 text-sm font-medium text-cream shadow-soft-lg"
+              className="pointer-events-auto flex items-center gap-3 rounded-xl border border-border-soft bg-white px-5 py-4 text-sm font-semibold text-green-900 shadow-soft-lg"
               role="status"
             >
-              {toast.message}
+              <CircleAlert size={20} className="shrink-0 text-green-800" aria-hidden="true" />
+              <span>{toast.message}</span>
             </motion.div>
           )}
         </AnimatePresence>

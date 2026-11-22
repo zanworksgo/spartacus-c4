@@ -4,8 +4,8 @@ import DocRow from '../components/DocRow'
 import HeroSection from '../components/HeroSection'
 import { Reveal, RevealItem } from '../components/Reveal'
 import Timeline from '../components/Timeline'
+import { useToast } from '../components/ToastProvider'
 import { site } from '../data/siteContent'
-import { useContent } from '../lib/content'
 import { useSafeLink, waLink } from '../lib/links'
 
 const panelIconBg = ['bg-pink/30', 'bg-green-300/40']
@@ -13,8 +13,8 @@ const submissionIcons = [Mail, ClipboardList]
 
 export default function Home() {
   const openLink = useSafeLink()
+  const { notify } = useToast()
   const reduce = useReducedMotion()
-  const { map } = useContent()
 
   return (
     <>
@@ -31,7 +31,6 @@ export default function Home() {
         <Reveal stagger className="grid gap-5 sm:grid-cols-2">
           {site.submissions.map((sub, idx) => {
             const Icon = submissionIcons[idx % submissionIcons.length]
-            const formUrl = (sub.key && map[sub.key]?.url) || sub.url
             return (
               <RevealItem
                 key={sub.title}
@@ -50,7 +49,7 @@ export default function Home() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => openLink(formUrl, 'Tautan formulir belum tersedia')}
+                  onClick={() => notify('Pendaftaran telah ditutup')}
                   className="group mt-auto inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-green-900 px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-green-900/90 active:scale-[0.98]"
                 >
                   Buka Formulir
