@@ -158,7 +158,7 @@ export const site = {
         },
         {
             title: 'Technical Meeting 2',
-            date: '12 Desember 2026',
+            date: '19 Desember 2026',
             icon: 'ClipboardCheck',
             status: 'upcoming',
         },
