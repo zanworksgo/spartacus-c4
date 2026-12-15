@@ -2,6 +2,7 @@ import { ArrowUpRight, FileText } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import type { DocItem } from '../data/siteContent'
 import { useResolvedUrl } from '../lib/content'
+import { useSafeLink } from '../lib/links'
 import { useDocViewer } from './DocViewer'
 import { useToast } from './ToastProvider'
 
@@ -13,6 +14,7 @@ import { useToast } from './ToastProvider'
 export default function DocRow({ item }: { item: DocItem }) {
   const { notify } = useToast()
   const { view } = useDocViewer()
+  const openLink = useSafeLink()
   const reduce = useReducedMotion()
   const url = useResolvedUrl(item.key, item.url)
   const word = useResolvedUrl(item.wordKey, item.word)
@@ -66,7 +68,7 @@ export default function DocRow({ item }: { item: DocItem }) {
   return (
     <motion.button
       type="button"
-      onClick={() => open(url, item.title, 'Berkas belum tersedia')}
+      onClick={() => (item.external ? openLink(url, 'Berkas belum tersedia') : open(url, item.title, 'Berkas belum tersedia'))}
       whileHover={reduce ? undefined : { y: -2 }}
       whileTap={{ scale: 0.99 }}
       className="group flex min-h-[56px] w-full items-center gap-3 rounded-xl border border-border-soft bg-cream px-4 py-3 text-left transition-colors hover:border-green-600/50 hover:bg-green-900/[0.03]"

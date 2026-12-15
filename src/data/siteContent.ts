@@ -20,6 +20,8 @@ export interface DocItem {
     pdf?: string | null
     /** Backend slot key for the single file/link (overrides `url` when uploaded). */
     key?: string
+    /** Open `url` directly in a new tab (e.g. Google Drive) instead of the in-app viewer. */
+    external?: boolean
     /** Backend slot keys for the Word/PDF formats. */
     wordKey?: string
     pdfKey?: string
@@ -177,6 +179,7 @@ export const site = {
                 { title: 'Pamflet Lomba', url: null, key: 'pamflet-ch4' },
                 { title: 'Surat Rekomendasi', url: null, key: 'surat-rekomendasi' },
                 { title: 'Juklak & Juknis', url: null, key: 'juklak-juknis' },
+                { title: 'Informasi King & Queen', url: 'https://drive.google.com/drive/folders/1L7G5FjrPZ5TM63JebahoSMLHSmfPwkgZ', external: true },
             ],
         } as DocPanel,
         panduan: {
