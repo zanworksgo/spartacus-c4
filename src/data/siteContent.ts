@@ -191,6 +191,15 @@ export const site = {
         } as DocPanel,
     },
 
+    /** Voting links for King & Queen, shown as a standalone section. */
+    vote: {
+        title: 'Vote King & Queen',
+        items: [
+            { label: 'King', url: 'https://indonesianvote.id/event/255/spartacus-chapter-4-kategori-putera' },
+            { label: 'Queen', url: 'https://indonesianvote.id/event/256/spartacus-chapter-4-kategori-puteri' },
+        ] as { label: string; url: string }[],
+    },
+
     scoring: [
         {
             level: 'SMA/SMK/MA',
@@ -220,8 +229,8 @@ export const site = {
             message: 'Halo, Kak. Saya ingin bertanya mengenai SPARTACUS Chapter 4, khususnya terkait informasi lomba dan pendaftaran peserta. Mohon informasi lebih lanjutnya. Terima kasih.'
         },
         {
-            label: 'Boby Prakasi',
-            name: 'Boby Prakasi',
+            label: 'Ketua Umum',
+            name: 'Ketua Umum',
             whatsapp: '6285824750537',
             message: 'Halo, Kak Boby. Saya ingin bertanya mengenai SPARTACUS Chapter 4. Mohon informasi lebih lanjutnya. Terima kasih.'
         },
