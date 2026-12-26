@@ -150,19 +150,19 @@ export const site = {
             date: '20 Oktober 2026 - Slot terpenuhi',
             note: 'Dibuka hingga slot terpenuhi',
             icon: 'ClipboardList',
-            status: 'upcoming',
+            status: 'done',
         },
         {
             title: 'Technical Meeting 1',
             date: '21 November 2026',
             icon: 'Users',
-            status: 'upcoming',
+            status: 'done',
         },
         {
             title: 'Technical Meeting 2',
             date: '19 Desember 2026',
             icon: 'ClipboardCheck',
-            status: 'upcoming',
+            status: 'done',
         },
         {
             title: 'Pelaksanaan Lomba',

@@ -1,4 +1,4 @@
-import { ClipboardCheck, ClipboardList, Trophy, Users, type LucideIcon } from 'lucide-react'
+import { Check, ClipboardCheck, ClipboardList, Trophy, Users, type LucideIcon } from 'lucide-react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import type { TimelineStep } from '../data/siteContent'
 import { site } from '../data/siteContent'
@@ -109,6 +109,18 @@ export default function Timeline() {
                   className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-soft ${markerStyles[step.status]}`}
                 >
                   <Icon size={24} strokeWidth={2.2} />
+                  {step.status === 'done' && (
+                    <motion.span
+                      initial={reduce ? false : { scale: 0, rotate: -90 }}
+                      whileInView={{ scale: 1, rotate: 0 }}
+                      viewport={viewportOnce}
+                      transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.9 }}
+                      className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-pink text-green-900 shadow-soft"
+                      aria-label="Selesai"
+                    >
+                      <Check size={14} strokeWidth={3.5} />
+                    </motion.span>
+                  )}
                 </span>
               </div>
 
